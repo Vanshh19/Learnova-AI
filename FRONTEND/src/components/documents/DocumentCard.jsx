@@ -72,7 +72,7 @@ const DocumentCard = ({ document, onDelete }) => {
                 </div>
             )}
         </div>
-    </div>
+    
 
     <div className='mt-5 pt-4 border-t border-slate-100'>
         <div className='flex items-center gap-1.5 text-xs text-slate-500'>
@@ -83,7 +83,7 @@ const DocumentCard = ({ document, onDelete }) => {
 
     <div className='absolute inset-0 rounded-2xl bg-linear-to-br from-emerald-500/0 to-teal-500/0 group-hover:from-emerald-500/5 group-hover:to-teal-500/5 trasition-all duration-300 pointer-events-none'>
     </div>
-
+    </div>     
     </>
     
     );

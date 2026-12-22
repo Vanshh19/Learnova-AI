@@ -12,6 +12,7 @@ import QuizTakePage from './pages/Quizzes/QuizTakePage';
 import ProfilePage from './pages/Profile/ProfilePage';
 import ProtectedRoute from './components/auth/ProtectedRoute';
 import { useAuth } from './context/AuthContext';
+import QuizListPage from './pages/Quizzes/QuizListPage';
 
 const App = () => {
   const { isAuthenticated, loading } = useAuth()
@@ -40,6 +41,7 @@ const App = () => {
           <Route path="/quizzes/:quizId" element={<QuizTakePage />} />
           <Route path="/quizzes/:quizId/results" element={<QuizResultPage/>} />
           <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/quizzes" element={<QuizListPage />} />
         </Route>  
 
       </Routes>
