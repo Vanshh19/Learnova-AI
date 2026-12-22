@@ -43,7 +43,7 @@ const ChatInterface = () => {
         e.preventDefault();
         if (!message.trim()) return;
 
-        const userMessage = { role: 'user', content: messages, timestamp: new Date() };
+        const userMessage = { role: 'user', content: message, timestamp: new Date() };
         setHistory(prev => [...prev, userMessage]);
         setMessage('');
         setLoading(true);

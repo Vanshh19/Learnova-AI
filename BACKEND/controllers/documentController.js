@@ -5,6 +5,7 @@ import { extractTextFromPDF } from "../utils/pdfParser.js";
 import { chunkText } from "../utils/textChunker.js";
 import fs from "fs/promises";
 import mongoose from "mongoose";
+import path from "path";
 
 export const uploadDocument = async (req, res, next) => {
     try  {
@@ -192,7 +193,7 @@ export const deleteDocument = async (req, res, next) => {
             });
         }
 
-        await fs.unlink(document.filePath).catch(() => {});
+        await fs.unlink(path.join("uploads", "documents", path.basename(document.filePath))).catch(() => {});
 
         await document.deleteOne();
 

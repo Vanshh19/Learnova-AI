@@ -11,12 +11,12 @@ import { PDFParse } from "pdf-parse";
 export const extractTextFromPDF = async (filePath) => {
     try {
         const dataBuffer = fs.readFileSync(filePath);
-        const parser = new PDFParse(new Uint8Array(dataBuffer));
+        const parser = new PDFParse({ data : new Uint8Array(dataBuffer) });
         const data = await parser.getText();
 
         return {
             text: data.text,
-            numPages: data.numPages,
+            numPages: data.total,
             info: data.info,
         };
     } catch (error) {

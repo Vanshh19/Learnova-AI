@@ -7,6 +7,7 @@ import Button from '../common/Button';
 import Modal from '../common/Modal';
 import QuizCard from './QuizCard';
 import toast from 'react-hot-toast';
+import EmptyState from '../common/EmptyState';
 
 const QuizManager = ({ documentId }) => {
 

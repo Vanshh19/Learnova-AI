@@ -2,12 +2,13 @@ import Flashcard from "../models/Flashcard.js";
 
 export const getFlashcards = async (req, res, next) => {
     try {
-        const flashcards = await Flashcard.findById({
+        const data = await Flashcard.find({
             userId: req.user._id,
             documentId: req.params.documentId
         })
-        .populate('documentId', 'tittle fileName')
-        .sort({ createAt: -1});
+        .populate('documentId', 'title fileName')
+        .sort({ createdAt: -1});
+        res.status(200).json({ success: true, count: data.length, data });
     } catch (error) {
         next(error);
     } 
