@@ -121,7 +121,7 @@ const FlashcardPage = () => {
         </div>
         <div className='flex -items-center gap-4'>
           <Button 
-            onclick={handlePrevCard}
+            onClick={handlePrevCard}
             variant='secondary'
             disabled={flashcards.length <= 1}
           >
@@ -130,7 +130,7 @@ const FlashcardPage = () => {
           <span className='text-sm text-neutral-600'>
             {currentCardIndex + 1} / {flashcards.length}
           </span>
-          <Button onclick={handleNextCard} variant='secondary' disabled={flashcards.length <= 1}>
+          <Button onClick={handleNextCard} variant='secondary' disabled={flashcards.length <= 1}>
             Next <ChevronRight size={16} />
           </Button>
         </div>
@@ -185,7 +185,7 @@ const FlashcardPage = () => {
             <Button
               type='button'
               variant='secondary'
-              onclick={() => setIsDeleteModalOpen(false)}
+              onClick={() => setIsDeleteModalOpen(false)}
               disabled={deleting}
             >
               Cancel

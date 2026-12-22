@@ -102,7 +102,7 @@ const QuizManager = ({ documentId }) => {
   return (
     <div className='bg-white border border-neutral-200 rounded-lg p-6'>
         <div className='flex justify-end gap-2 mb-4'>
-            <Button onclick={() => setIsGenerateModalOpen(true)}>
+            <Button onClick={() => setIsGenerateModalOpen(true)}>
                 <Plus size={16}/>
                 Generate Quiz
             </Button>
@@ -160,13 +160,13 @@ const QuizManager = ({ documentId }) => {
                     <Button 
                       type="button"
                       variant="outline"
-                      onclick={() => setIsDeleteModalOpen(false)}
+                      onClick={() => setIsDeleteModalOpen(false)}
                       disabled={deleting}
                     >
                         Cancel
                     </Button>
                     <Button
-                      onclick={handleConfirmDelete}
+                      onClick={handleConfirmDelete}
                       disabled={deleting}
                       className='bg-red-500 hover:bg-red-600 active:bg-red-700 focus:ring-red-500'
                     >
