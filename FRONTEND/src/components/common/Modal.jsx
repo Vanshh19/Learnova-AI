@@ -3,7 +3,7 @@ import { X } from 'lucide-react';
 
 const Modal = ({isOpen, onClose, title, children}) => {
     if(!isOpen) return null;
-  return 
+  return (
     <div className='fixed inset-0 z-50 overflow-y-auto'>
         <div className='flex intems-center justify-center min-h-screen px-4 py-8'>
             <div className='fixed inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity' onClick={onClose}>
@@ -21,6 +21,7 @@ const Modal = ({isOpen, onClose, title, children}) => {
             </div>
         </div>
     </div> 
+  )
 };
 
 export default Modal

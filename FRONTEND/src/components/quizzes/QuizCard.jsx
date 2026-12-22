@@ -38,7 +38,7 @@ const QuizCard = ({quiz , onDelete}) => {
           <div className='px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg'>
             <span className='text-sm font-semibold text-slate-700'>
               {quiz.questions.length}{" "}
-              {quiz.question.length === 1 ? "Question" : "Questions"}
+              {quiz.questions.length === 1 ? "Question" : "Questions"}
             </span>
           </div>
         </div>
@@ -54,7 +54,7 @@ const QuizCard = ({quiz , onDelete}) => {
             </button>
           </Link>
         ) : (
-          <Link to={`quizzes/${quiz._id}`}>
+          <Link to={`/quizzes/${quiz._id}`}>
             <button className='group/btn w-full relative h-11 bg-linear-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-semibold text-sm rounded-xl transition-all duration-200 shadow-lg shadow-emerald-500/25 active:scale-95 overflow-hidden'>
               <span className='relative z-10 flex items-center justify-center gap-2'>
                 <Play className='w-4 h-4' strokeWidth={2.5}/>

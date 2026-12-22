@@ -100,7 +100,7 @@ const DocumentListPage = () => {
         </div>
       );
     }
-
+    
     if (documents.length === 0) {
       return (
         <div className='flex items-center justify-center min-h-[400px]'>
@@ -184,7 +184,7 @@ const DocumentListPage = () => {
                 value={uploadTitle}
                 onChange={(e) => setUploadTitle(e.target.value)}
                 placeholder="e.g., React Interview Preparation Notes"
-                className="w-full h-12 px-4 border-2 border-slate-200 rounded-xl bg-slate-50/50 text-slate-900 placeholder:text-slate-400 text-sm font-medium transition-all duration-200 focus:outlline-none focus:bg-white focus:border-emerald-500 focus:shadow-lg focus:shadow-emerald-500/10"
+                className="w-full h-12 px-4 border-2 border-slate-200 rounded-xl bg-slate-50/50 text-slate-900 placeholder:text-slate-400 text-sm font-medium transition-all duration-200 focus:outline-none focus:bg-white focus:border-emerald-500 focus:shadow-lg focus:shadow-emerald-500/10"
                 required
               />
             </div>
@@ -217,7 +217,7 @@ const DocumentListPage = () => {
             {/* Action Button */}
             <div className="flex gap-3 pt-2">
               <button
-                type="submit"
+                type="button"
                 onClick={() => {
                   setIsUploadModalOpen(false); 
                   setUploadFile(null);

@@ -129,7 +129,7 @@ const FlashcardManager = ({documentId}) => {
     };
 
     const renderFlashcardViewer = () => {
-        const currentCard = selectedSet[currentCardIndex];
+        const currentCard = selectedSet.cards[currentCardIndex];
 
         return (
             <div className='space-y-8'>
@@ -249,7 +249,7 @@ const FlashcardManager = ({documentId}) => {
                     {flashcardSets.map((set) => (
                         <div
                         key={set._id}
-                        onClick={() => handleDeleteRequest(set)}
+                        onClick={() => handleSelectSet(set)}
                         className='group relative bg-white/80 backdrop-blur-xl border-2 border-slate-200 hover:border-emerald-300 rounded-2xl p-6 cursor-pointer transition-all duration-200 hover:shadow-lg hover:shadow-emerald-500/10'
                         >
                             {/* Delete */}

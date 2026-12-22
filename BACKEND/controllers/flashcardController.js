@@ -16,8 +16,8 @@ export const getFlashcards = async (req, res, next) => {
 
 export const getAllFlashcardSets = async (req, res, next) => {
     try {
-        const flashcardSets = await Flashcard.fing({ userId: req.user._id })
-        .populate('doumentId', 'tittle')
+        const flashcardSets = await Flashcard.find({ userId: req.user._id })
+        .populate('documentId', 'title')
         .sort({ createAt: -1});
 
         res.status(200).json({
@@ -75,7 +75,7 @@ export const reviewFlashcard = async (req, res, next) => {
 export const toggleStarFlashcard = async (req, res, next) => {
     try {
         const flashcardSet = await Flashcard.findOne({
-            'cards._id': req.param.cardId,
+            'cards._id': req.params.cardId,
             userId: req.user._id
         });
 

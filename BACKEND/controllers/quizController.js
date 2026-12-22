@@ -4,7 +4,7 @@ import Quiz from '../models/Quiz.js';
 export const getQuizzes = async (req, res, next) => {
     try {
         const quizzes = await Quiz.find({
-            userid: user._id,
+            userId: req.user._id,
             documentId: req.params.documentId
         }).populate('documentId', 'title fileName').sort({ createdAt: -1 });
 
@@ -92,7 +92,7 @@ export const submitQuiz = async (req, res, next) => {
                     questionIndex,
                     selectedAnswer,
                     isCorrect,
-                    answeredAit: new Date()
+                    answeredAt: new Date()
                 });
             }
         });
@@ -102,6 +102,8 @@ export const submitQuiz = async (req, res, next) => {
         quiz.userAnswers = userAnswers;
         quiz.score = score;
         quiz.completedAt = new Date();
+
+        await quiz.save();
 
         res.status(200).json({
             success: true,
@@ -120,10 +122,9 @@ export const submitQuiz = async (req, res, next) => {
     }
 };
 
-
 export const getQuizResults = async (req, res, next) => {
     try {
-        const quiz = await quiz.findOne({
+        const quiz = await Quiz.findOne({
             _id: req.params.id,
             userId: req.user._id
         }).populate('documentId', 'title');
@@ -165,8 +166,8 @@ export const getQuizResults = async (req, res, next) => {
                     id: quiz._id,
                     title: quiz.title,
                     document: quiz.documentId,
-                    score: quiz,score,
-                    totalQuestions: quiz,totalQuestions,
+                    score: quiz.score,
+                    totalQuestions: quiz.totalQuestions,
                     completedAt: quiz.completedAt
                 },
                 results: detailResults
@@ -180,7 +181,7 @@ export const getQuizResults = async (req, res, next) => {
 
 export const deleteQuiz = async (req, res, next) => {
     try {
-        const quiz = await quiz.findOne({
+        const quiz = await Quiz.findOne({
             _id: req.params.id,
             userId: req.user._id
         });

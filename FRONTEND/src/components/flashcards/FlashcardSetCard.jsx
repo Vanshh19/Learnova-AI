@@ -8,7 +8,7 @@ const FlashcardSetCard = ({ flashcardSet }) => {
     const navigate = useNavigate();
 
     const handleStudyNow = () => {
-        navigate(`/document/${flashcardSet.document._id}/flashcards`);
+        navigate(`/documents/${flashcardSet.documentId._id}/flashcards`);
     };
 
     const reviewedCount = flashcardSet.cards.filter(card => card.lastReviewed).length;
@@ -62,7 +62,7 @@ const FlashcardSetCard = ({ flashcardSet }) => {
                         </span>
                     </div>
                     <div className='relative h-2 bg-slate-100 rounded-full overflow-hidden '>
-                        <div className='absolute inset-y-0 left-0 bg-linear-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-500 ease-out' style={{ width: `${progressPercentage}`}}/>
+                        <div className='absolute inset-y-0 left-0 bg-linear-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-500 ease-out' style={{ width: `${progressPercentage}%`}}/>
                     </div>  
                 </div>
             )}

@@ -22,6 +22,10 @@ const documentSchema = new mongoose.Schema({
         type: String,
         default: ''
     },
+    title: { 
+        type: String, 
+        required: true
+    },
     chunks: [{
         content: {
             type: String,

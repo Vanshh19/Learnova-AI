@@ -55,7 +55,7 @@ export const AuthProvider = ({ children }) => {
     };
 
     const updateUser = (updatedUserdata) => {
-        const newuserdata = { ...user, ...updateduserdata };
+        const newuserdata = { ...user, ...updatedUserdata };
         localStorage.setItem('user', JSON.stringify(newuserdata));
         setUser(newuserdata);
     };

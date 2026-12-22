@@ -40,7 +40,7 @@ const ProfilePage = () => {
       return;
     }
 
-    if (newPassword.length < 0) {
+    if (newPassword.length < 6) {
       toast.error("New password must be at least 6 character long.");
       return;
     }

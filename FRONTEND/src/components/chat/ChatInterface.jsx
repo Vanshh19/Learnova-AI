@@ -41,11 +41,11 @@ const ChatInterface = () => {
 
     const handleSendMessage = async (e) => {
         e.preventDefault();
-        if (!messages.trim()) return;
+        if (!message.trim()) return;
 
         const userMessage = { role: 'user', content: messages, timestamp: new Date() };
         setHistory(prev => [...prev, userMessage]);
-        setMessages('');
+        setMessage('');
         setLoading(true);
 
         try {
@@ -84,11 +84,11 @@ const ChatInterface = () => {
                         </div>
                     )}
                 </div>
-                (isUser && (
+                {isUser && (
                     <div className='w-9 h-9 rounded-xl bg-linear-to-br from-slate-200 to-slate-300 flex items-center justify-center text-slate-700 font-semibold text-sm shrink-0 shadow-sm'>
                         {user?.username?.charAt(0).toUpperCase() || 'U'}
                     </div>
-                ))
+                )}
             </div>
         )
     }
@@ -108,7 +108,7 @@ const ChatInterface = () => {
   return (
     <div className="flex flex-col h-[70vh] bg-white/80 backdrop-blur-xl border-slate-200/60 rounded-2xl shadow-xl shadow-slate-200/50 overflow-hidden">
         {/* Message area */}
-        <div classname="flex-1 p-6 overflow-y-auto bg-linear-to-br from-slate-50/50 via-white/50 to-slate-50/50">
+        <div className="flex-1 p-6 overflow-y-auto bg-linear-to-br from-slate-50/50 via-white/50 to-slate-50/50">
             {history.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-full text-center">
                     <div className="w-16 h-16 rounded-2xl bg-linear-to-br from-emerald-100 to-teal-100 flex items-center justify-center mb-4 shadow-lg shadow-emerald-500/20">

@@ -2,13 +2,11 @@ import React from 'react';
 import { BrowserRouter as Router, Route, Routes , Navigate } from 'react-router-dom';
 import LoginPage from './pages/Auth/LoginPage';
 import RegisterPage from './pages/Auth/RegisterPage';
-// import NotFoundPage from './pages/NotFoundPage';
 import DashboardPage from './pages/Dashboard/DashboardPage';
 import DocumentListPage from './pages/Documents/DocumentListPage';
 import DocumentDetailPage from './pages/Documents/DocumentDetailPage';
 import FlashcardListPage from './pages/FlashCards/FlashcardListPage';
 import FlashcardPage from './pages/FlashCards/FlashcardPage';
-// import QuizListPage from './pages/Quizzes/QuizListPage';
 import QuizResultPage from './pages/Quizzes/QuizResultPage';
 import QuizTakePage from './pages/Quizzes/QuizTakePage';
 import ProfilePage from './pages/Profile/ProfilePage';
@@ -36,7 +34,7 @@ const App = () => {
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/documents" element={<DocumentListPage />} />
-          <Route path="/document/:id" element={<DocumentDetailPage />} />
+          <Route path="/documents/:id" element={<DocumentDetailPage />} />
           <Route path="/flashcards" element={<FlashcardListPage />} />
           <Route path="/documents/:id/flashcards" element={<FlashcardPage />} />
           <Route path="/quizzes/:quizId" element={<QuizTakePage />} />
@@ -44,7 +42,6 @@ const App = () => {
           <Route path="/profile" element={<ProfilePage />} />
         </Route>  
 
-        {/* <Route path="*" element={<NotFoundPage/>} /> */}
       </Routes>
     </Router>
   );

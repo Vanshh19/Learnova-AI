@@ -2,7 +2,7 @@ import React from 'react'
 
 const Button = ({
   children,
-  onclick,
+  onClick,
   type = 'button',
   disabled = false,
   className = "",
@@ -23,7 +23,7 @@ const Button = ({
     };
 
     return (
-        <button type={type} onClick={onclick} disabled={disabled} className={[baseStyles, variantStyles[variant], sizeStyles[size], className].join(' ')}>{ children }</button>
+        <button type={type} onClick={onClick} disabled={disabled} className={[baseStyles, variantStyles[variant], sizeStyles[size], className].join(' ')}>{ children }</button>
     );
 }; 
 

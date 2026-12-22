@@ -52,7 +52,7 @@ const FlashcardListPage = () => {
   return (
     <div>
       <PageHeader title="All Flashcard Sets" />
-      {renderContent}
+      {renderContent()}
     </div>
   )
 }

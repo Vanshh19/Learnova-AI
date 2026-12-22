@@ -6,8 +6,9 @@ import Spinner from '../common/Spinner';
 import Button from '../common/Button';
 import Modal from '../common/Modal';
 import QuizCard from './QuizCard';
+import toast from 'react-hot-toast';
 
-const QuizManager = (documentId) => {
+const QuizManager = ({ documentId }) => {
 
     const [quizzes, setQuizzes] = useState([]);
     const [loading, setLoading] = useState(true);

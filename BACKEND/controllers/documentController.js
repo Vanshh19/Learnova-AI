@@ -1,9 +1,9 @@
 import Document from "../models/Document.js";
 import Quiz from "../models/Quiz.js";
-import Flashcard from "../models/FlashCard.js";
+import Flashcard from "../models/Flashcard.js";
 import { extractTextFromPDF } from "../utils/pdfParser.js";
 import { chunkText } from "../utils/textChunker.js";
-import fs, { readSync } from "fs";
+import fs from "fs/promises";
 import mongoose from "mongoose";
 
 export const uploadDocument = async (req, res, next) => {
@@ -80,7 +80,7 @@ const processPDF = async (documentId, filePath) => {
         console.error(`Error processing document ${documentId}:`,error);
 
         await Document.findByIdAndUpdate(documentId, {
-            status: 'failed'
+            status: 'error'
         });
     }
 };
@@ -110,20 +110,20 @@ export const getDocuments = async (req, res, next) => {
             },
             {
                 $addFields: {
-                    flashcardcount: { $size: '$flashcardSets'},
+                    flashcardCount: { $size: '$flashcardSets'},
                     quizCount: { $size: '$quizzes'}
                 }
             },
             {
                 $project: {
-                    extractedtext: 0,
+                    extractedText: 0,
                     chunks: 0,
                     flashcardSets: 0,
                     quizzes: 0
                 }
             },
             {
-                $sort: { uplaodDate: -1 }
+                $sort: { uploadDate: -1 }
             }
         ]);
 
@@ -160,7 +160,7 @@ export const getDocument = async (req, res, next) => {
         const quizCount = await Quiz.countDocuments({ documentId: document._id, userId: req.user._id});
 
 
-        document.lastAcessed = Date.now();
+        document.lastAccessed = Date.now();
         await document.save();
 
         const documentData = document.toObject();
@@ -192,7 +192,7 @@ export const deleteDocument = async (req, res, next) => {
             });
         }
 
-        await fs.unlink(document.filepath).catch(() => {});
+        await fs.unlink(document.filePath).catch(() => {});
 
         await document.deleteOne();
 

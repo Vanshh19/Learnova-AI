@@ -5,7 +5,7 @@ import Spinner from '../../components/common/Spinner.jsx';
 import toast from 'react-hot-toast';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import Tabs from '../../components/common/Tabs.jsx';
-import PageHeader from '../../components/common/Pageheader.jsx';
+import PageHeader from '../../components/common/PageHeader.jsx';
 import ChatInterface from '../../components/chat/ChatInterface.jsx';
 import AIActions from '../../components/ai/AIActions.jsx';
 import FlashcardManager from '../../components/flashcards/FlashcardManager.jsx';
@@ -15,7 +15,7 @@ const DocumentDetailPage = () => {
   const { id } = useParams();
   const [document, setDocument] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState('content');
+  const [activeTab, setActiveTab] = useState('Content');
 
   useEffect(() => {
     const fetchDocumentDetails = async () => {

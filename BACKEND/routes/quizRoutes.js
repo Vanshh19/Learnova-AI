@@ -15,8 +15,8 @@ router.use(protect);
 
 router.get('/:documentId', getQuizzes);
 router.get('/quiz/:id', getQuizByid);
-router.post('/:Id/submit', submitQuiz);
-router.get('/:Id/results', getQuizResults);
+router.post('/:id/submit', submitQuiz);
+router.get('/:id/results', getQuizResults);
 router.delete('/:id', deleteQuiz);
 
 
